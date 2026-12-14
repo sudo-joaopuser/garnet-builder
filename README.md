@@ -28,12 +28,17 @@ of memory, and `git`, `git-lfs`, `curl`, `patch`, `python3` and [`repo`](https:/
 | Version | Only for RisingOS. `all` builds the four, and stops after each one for you to save the zip |
 | Sources folder | Where the sources go, for example `/raid0` |
 | Sync sources | Downloads or updates the ROM |
+| Just fix and build | Clones, syncs and patches nothing. Gives you the terminal, waits, and then builds |
 | KernelSU-Next | Adds root to the kernel |
 | SUSFS | `Public` is the one from simonpunk, `MyFork` is private. Needs KernelSU-Next |
 | Clean Kernel Uname | `-android15-8`, without `-dirty` |
+| m installclean | Runs it before the build. It also deletes the zip of the last build from `out`, so save it first |
 
 After the trees are cloned and patched, the task stops and gives you a terminal to make your changes.
 **Don't forget your sign keys.**
+
+If a step fails, the task waits and gives you a terminal in the sources. Fix it, press `Ctrl+T` and choose to run the step
+again. This needs Taskmer 0.9.2 or newer.
 
 Two repositories are private: the susfs of `MyFork` and the vendor tree of PixelOS QPR2. Git asks for a login when it needs
 them.

@@ -9,6 +9,7 @@ say "RisingOS $VERSION ($type)"
 set +eu  # the scripts of Android do not expect these
 . build/envsetup.sh
 riseup garnet "$type" || fail "riseup failed"
+install_clean
 rise b || fail "The build failed"
 set -eu
 

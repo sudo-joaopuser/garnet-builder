@@ -1,5 +1,5 @@
 # Shared by the other scripts. The options of the task arrive as variables:
-# ROM, RISING, FOLDER, SYNC, KSU, SUSFS and UNAME.
+# ROM, RISING, FOLDER, SYNC, FIX, KSU, SUSFS, UNAME and CLEAN.
 set -euo pipefail
 
 TASK=${TASKMER_PROJECT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}
@@ -18,6 +18,15 @@ fail() { printf '\e[31m%s\e[0m\n' "$*" >&2; exit 1; }
 # memory only, for two days, so that it asks once.
 private_git() {
   git -c credential.helper='cache --timeout=172800' -c credentialCache.ignoreSIGHUP=true "$@"
+}
+
+# install_clean
+# Runs m installclean if the option is on. It needs the lunch of the ROM, so each
+# build.sh calls it right after that.
+install_clean() {
+  if [ "$CLEAN" != true ]; then return 0; fi
+  say "m installclean"
+  m installclean || fail "m installclean failed"
 }
 
 # tree <folder> <url> [branch]

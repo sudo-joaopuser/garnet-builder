@@ -1,6 +1,7 @@
 set +eu  # the scripts of Android do not expect these
 . build/envsetup.sh
 lunch lineage_garnet-cp2a-user || fail "lunch failed"
+install_clean
 m evolution || fail "The build failed"
 set -eu
 

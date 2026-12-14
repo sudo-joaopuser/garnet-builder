@@ -2,21 +2,25 @@
   "version": 1,
   "name": "garnet-builder",
   "description": "Builds Android 17 ROMs for garnet (Redmi Note 13 Pro 5G and POCO X6 5G)",
+  "retry": true,
   "inputs": [
     { "id": "ROM", "label": "ROM", "type": "select", "options": ["crDroid", "RisingOS", "EvolutionX", "infinityX", "PixelOS-QPR0", "PixelOS-QPR2"], "default": "infinityX" },
     { "id": "RISING", "label": "Version (RisingOS only)", "type": "select", "options": ["GApps", "Core", "Vanilla", "MicroG", "all"], "default": "GApps" },
     { "id": "FOLDER", "label": "Sources folder", "type": "text", "default": "~/android" },
     { "id": "SYNC", "label": "Sync sources", "type": "toggle", "default": true },
+    { "id": "FIX", "label": "Just fix and build (clones nothing)", "type": "toggle", "default": false },
     { "id": "KSU", "label": "KernelSU-Next", "type": "toggle", "default": false },
     { "id": "SUSFS", "label": "SUSFS", "type": "select", "options": ["No", "Public", "MyFork"], "default": "No" },
-    { "id": "UNAME", "label": "Clean Kernel Uname", "type": "toggle", "default": false }
+    { "id": "UNAME", "label": "Clean Kernel Uname", "type": "toggle", "default": false },
+    { "id": "CLEAN", "label": "m installclean before the build", "type": "toggle", "default": false }
   ],
   "steps": [
     { "name": "Check", "description": "Tools, disk space and access to the trees", "run": "./scripts/check.sh" },
     {
       "name": "Sync",
       "description": "Downloads the ROM sources",
-      "run": "./scripts/rom.sh sync",
+      "cwd": "$FOLDER/$ROM",
+      "run": "\"$TASKMER_PROJECT/scripts/rom.sh\" sync",
       "when": "SYNC",
       "weight": 20,
       "progress": "(\\d+)% *\\("
@@ -24,14 +28,18 @@
     {
       "name": "Trees",
       "description": "Clones the device, vendor, camera and kernel trees",
-      "run": "./scripts/trees.sh",
+      "cwd": "$FOLDER/$ROM",
+      "run": "\"$TASKMER_PROJECT/scripts/trees.sh\"",
+      "when": "!FIX",
       "weight": 5,
       "progress": "Receiving objects: +(\\d+)%"
     },
     {
       "name": "Applying Trees Patches",
       "description": "Adapts the device tree to the ROM",
-      "run": "./scripts/rom.sh patches"
+      "cwd": "$FOLDER/$ROM",
+      "run": "\"$TASKMER_PROJECT/scripts/rom.sh\" patches",
+      "when": "!FIX"
     },
     {
       "name": "Your changes",
@@ -49,31 +57,36 @@
     {
       "name": "KernelSU-Next",
       "description": "Root, in the kernel",
-      "run": "./scripts/kernelsu.sh",
+      "cwd": "$FOLDER/$ROM",
+      "run": "\"$TASKMER_PROJECT/scripts/kernelsu.sh\"",
       "when": "KSU"
     },
     {
       "name": "SUSFS Public",
       "description": "Hides root, in the kernel",
-      "run": "./scripts/susfs.sh",
+      "cwd": "$FOLDER/$ROM",
+      "run": "\"$TASKMER_PROJECT/scripts/susfs.sh\"",
       "when": "SUSFS=Public"
     },
     {
       "name": "SUSFS MyFork",
       "description": "Hides root, in the kernel",
-      "run": "./scripts/susfs.sh",
+      "cwd": "$FOLDER/$ROM",
+      "run": "\"$TASKMER_PROJECT/scripts/susfs.sh\"",
       "when": "SUSFS=MyFork"
     },
     {
       "name": "Clean Kernel Uname",
       "description": "-android15-8, without -dirty",
-      "run": "./scripts/uname.sh",
+      "cwd": "$FOLDER/$ROM",
+      "run": "\"$TASKMER_PROJECT/scripts/uname.sh\"",
       "when": "UNAME"
     },
     {
       "name": "Build",
       "description": "Compiles the ROM",
-      "run": "./scripts/rom.sh build",
+      "cwd": "$FOLDER/$ROM",
+      "run": "\"$TASKMER_PROJECT/scripts/rom.sh\" build",
       "weight": 60,
       "progress": "\\[\\s*(\\d+)% "
     },
@@ -87,7 +100,8 @@
     {
       "name": "Build Core",
       "description": "Compiles RisingOS Core",
-      "run": "RISING=Core ./scripts/rom.sh build",
+      "cwd": "$FOLDER/$ROM",
+      "run": "RISING=Core \"$TASKMER_PROJECT/scripts/rom.sh\" build",
       "when": "RISING=all",
       "weight": 60,
       "progress": "\\[\\s*(\\d+)% "
@@ -102,7 +116,8 @@
     {
       "name": "Build Vanilla",
       "description": "Compiles RisingOS Vanilla",
-      "run": "RISING=Vanilla ./scripts/rom.sh build",
+      "cwd": "$FOLDER/$ROM",
+      "run": "RISING=Vanilla \"$TASKMER_PROJECT/scripts/rom.sh\" build",
       "when": "RISING=all",
       "weight": 60,
       "progress": "\\[\\s*(\\d+)% "
@@ -117,7 +132,8 @@
     {
       "name": "Build MicroG",
       "description": "Compiles RisingOS MicroG",
-      "run": "RISING=MicroG ./scripts/rom.sh build",
+      "cwd": "$FOLDER/$ROM",
+      "run": "RISING=MicroG \"$TASKMER_PROJECT/scripts/rom.sh\" build",
       "when": "RISING=all",
       "weight": 60,
       "progress": "\\[\\s*(\\d+)% "

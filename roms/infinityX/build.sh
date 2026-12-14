@@ -1,6 +1,7 @@
 set +eu  # the scripts of Android do not expect these
 . build/envsetup.sh
 lunch infinity_garnet-user || fail "lunch failed"
+install_clean
 m bacon || fail "The build failed"
 set -eu
 

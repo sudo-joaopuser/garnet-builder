@@ -1,6 +1,7 @@
 set +eu  # the scripts of Android do not expect these
 . build/envsetup.sh
 lunch custom_garnet-cp2a-userdebug || fail "lunch failed"
+install_clean
 m pixelos || fail "The build failed"
 set -eu
 

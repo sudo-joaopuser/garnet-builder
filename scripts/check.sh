@@ -33,11 +33,14 @@ echo "Root:    KernelSU-Next $KSU, SUSFS $SUSFS"
 disk=$(df -BG --output=avail "$SOURCE" | tail -n 1 | tr -dc 0-9)
 ram=$(awk '/MemTotal|SwapTotal/ {kb += $2} END {print int(kb / 1048576)}' /proc/meminfo)
 echo "Free:    ${disk} GB of disk, ${ram} GB of memory and swap"
-if [ "$SYNC" = true ] && [ ! -d "$SOURCE/.repo" ] && [ "$disk" -lt 300 ]; then
+if [ "$SYNC" = true ] && [ "$FIX" != true ] && [ ! -d "$SOURCE/.repo" ] && [ "$disk" -lt 300 ]; then
   warn "sources and build need around 300 GB"
 fi
 if [ "$ram" -lt 32 ]; then
   warn "the build usually needs 32 GB or more, and may be killed half way"
+fi
+if [ "$FIX" = true ] && { [ ! -f "$SOURCE/build/envsetup.sh" ] || [ ! -d "$SOURCE/$DEVICE" ]; }; then
+  fail "There is nothing to fix in $SOURCE yet. Turn off Just fix and build."
 fi
 if [ "$SYNC" != true ] && [ ! -f "$SOURCE/build/envsetup.sh" ]; then
   fail "There are no sources in $SOURCE. Turn on Sync sources."
@@ -57,7 +60,7 @@ access() {
 if [ "$SUSFS" = MyFork ] && [ ! -d "$SOURCE/$KERNEL/susfs4ksu" ]; then
   access "$SUSFS_FORK"
 fi
-if [ "$ROM" = PixelOS-QPR2 ] && [ ! -d "$SOURCE/vendor/xiaomi/garnet" ]; then
+if [ "$ROM" = PixelOS-QPR2 ] && [ "$FIX" != true ] && [ ! -d "$SOURCE/vendor/xiaomi/garnet" ]; then
   . "$TASK/roms/$ROM/trees.sh"
   access "$VENDOR"
 fi
