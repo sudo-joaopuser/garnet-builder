@@ -1,6 +1,6 @@
 set +eu  # the scripts of Android do not expect these
 . build/envsetup.sh
-if [ "$CLEAN" = true ]; then
+if with_installclean; then
   breakfast garnet || fail "breakfast failed"  # brunch only does it later
   install_clean
 fi

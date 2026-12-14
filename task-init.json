@@ -11,8 +11,7 @@
     { "id": "FIX", "label": "Just fix and build (clones nothing)", "type": "toggle", "default": false },
     { "id": "KSU", "label": "KernelSU-Next", "type": "toggle", "default": false },
     { "id": "SUSFS", "label": "SUSFS", "type": "select", "options": ["No", "Public", "MyFork"], "default": "No" },
-    { "id": "UNAME", "label": "Clean Kernel Uname", "type": "toggle", "default": false },
-    { "id": "CLEAN", "label": "m installclean before the build", "type": "toggle", "default": false }
+    { "id": "UNAME", "label": "Clean Kernel Uname", "type": "toggle", "default": false }
   ],
   "steps": [
     { "name": "Check", "description": "Tools, disk space and access to the trees", "run": "./scripts/check.sh" },
@@ -86,6 +85,12 @@
       "name": "Build",
       "description": "Compiles the ROM",
       "cwd": "$FOLDER/$ROM",
+      "ask": {
+        "id": "CLEAN",
+        "text": "Do you want to run m installclean and build, or just build directly?",
+        "warning": "ATTENTION: only use m installclean after using a pre cloned tree",
+        "options": ["Just build directly", "m installclean and build"]
+      },
       "run": "\"$TASKMER_PROJECT/scripts/rom.sh\" build",
       "weight": 60,
       "progress": "\\[\\s*(\\d+)% "
@@ -101,6 +106,12 @@
       "name": "Build Core",
       "description": "Compiles RisingOS Core",
       "cwd": "$FOLDER/$ROM",
+      "ask": {
+        "id": "CLEAN",
+        "text": "Do you want to run m installclean and build, or just build directly?",
+        "warning": "ATTENTION: only use m installclean after using a pre cloned tree",
+        "options": ["Just build directly", "m installclean and build"]
+      },
       "run": "RISING=Core \"$TASKMER_PROJECT/scripts/rom.sh\" build",
       "when": "RISING=all",
       "weight": 60,
@@ -117,6 +128,12 @@
       "name": "Build Vanilla",
       "description": "Compiles RisingOS Vanilla",
       "cwd": "$FOLDER/$ROM",
+      "ask": {
+        "id": "CLEAN",
+        "text": "Do you want to run m installclean and build, or just build directly?",
+        "warning": "ATTENTION: only use m installclean after using a pre cloned tree",
+        "options": ["Just build directly", "m installclean and build"]
+      },
       "run": "RISING=Vanilla \"$TASKMER_PROJECT/scripts/rom.sh\" build",
       "when": "RISING=all",
       "weight": 60,
@@ -133,6 +150,12 @@
       "name": "Build MicroG",
       "description": "Compiles RisingOS MicroG",
       "cwd": "$FOLDER/$ROM",
+      "ask": {
+        "id": "CLEAN",
+        "text": "Do you want to run m installclean and build, or just build directly?",
+        "warning": "ATTENTION: only use m installclean after using a pre cloned tree",
+        "options": ["Just build directly", "m installclean and build"]
+      },
       "run": "RISING=MicroG \"$TASKMER_PROJECT/scripts/rom.sh\" build",
       "when": "RISING=all",
       "weight": 60,

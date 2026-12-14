@@ -32,13 +32,15 @@ of memory, and `git`, `git-lfs`, `curl`, `patch`, `python3` and [`repo`](https:/
 | KernelSU-Next | Adds root to the kernel |
 | SUSFS | `Public` is the one from simonpunk, `MyFork` is private. Needs KernelSU-Next |
 | Clean Kernel Uname | `-android15-8`, without `-dirty` |
-| m installclean | Runs it before the build. It also deletes the zip of the last build from `out`, so save it first |
 
 After the trees are cloned and patched, the task stops and gives you a terminal to make your changes.
 **Don't forget your sign keys.**
 
+Right before each build, the task asks if you want to run `m installclean` and build, or just build directly. Only use
+`m installclean` after using a pre cloned tree. It also deletes the zip of the last build from `out`, so save it first.
+
 If a step fails, the task waits and gives you a terminal in the sources. Fix it, press `Ctrl+T` and choose to run the step
-again. This needs Taskmer 0.9.2 or newer.
+again. This needs Taskmer 0.9.3 or newer.
 
 Two repositories are private: the susfs of `MyFork` and the vendor tree of PixelOS QPR2. Git asks for a login when it needs
 them.
