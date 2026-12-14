@@ -1,0 +1,120 @@
+{
+  "version": 1,
+  "name": "garnet-builder",
+  "description": "Builds Android 17 ROMs for garnet (Redmi Note 13 Pro 5G and POCO X6 5G)",
+  "inputs": [
+    { "id": "ROM", "label": "ROM", "type": "select", "options": ["crDroid", "RisingOS", "EvolutionX", "infinityX", "PixelOS-QPR0", "PixelOS-QPR2"], "default": "infinityX" },
+    { "id": "RISING", "label": "Version (RisingOS only)", "type": "select", "options": ["GApps", "Core", "Vanilla", "MicroG", "all"], "default": "GApps" },
+    { "id": "FOLDER", "label": "Sources folder", "type": "text", "default": "~/android" },
+    { "id": "SYNC", "label": "Sync sources", "type": "toggle", "default": true },
+    { "id": "ROOT", "label": "Add Root", "type": "toggle", "default": false },
+    { "id": "UNAME", "label": "Clean Kernel Uname", "type": "toggle", "default": false }
+  ],
+  "steps": [
+    { "name": "Check", "description": "Tools, disk space and access to the trees", "run": "./scripts/check.sh" },
+    {
+      "name": "Sync",
+      "description": "Downloads the ROM sources",
+      "run": "./scripts/rom.sh sync",
+      "when": "SYNC",
+      "weight": 20,
+      "progress": "(\\d+)% *\\("
+    },
+    {
+      "name": "Trees",
+      "description": "Clones the device, vendor, camera and kernel trees",
+      "run": "./scripts/trees.sh",
+      "weight": 5,
+      "progress": "Receiving objects: +(\\d+)%"
+    },
+    {
+      "name": "Applying Trees Patches",
+      "description": "Adapts the device tree to the ROM",
+      "run": "./scripts/rom.sh patches"
+    },
+    {
+      "name": "Your changes",
+      "description": "The terminal is yours, in the sources folder",
+      "cwd": "$FOLDER/$ROM",
+      "control": "WARNING: DON'T FORGET YOUR SIGN KEYS. Make the changes you need, then press Ctrl+T and continue."
+    },
+    {
+      "name": "Missing patches",
+      "description": "The terminal is yours, in the sources folder",
+      "cwd": "$FOLDER/$ROM",
+      "control": "WARNING: OTHER PATCHES (EX: DEVICE) ARE MISSING, PLEASE APPLY THEM MANUALLY. Then press Ctrl+T and continue.",
+      "when": "ROM=PixelOS-QPR2"
+    },
+    {
+      "name": "Add Root",
+      "description": "KernelSU Next with susfs",
+      "run": "./scripts/root.sh",
+      "when": "ROOT"
+    },
+    {
+      "name": "Clean Kernel Uname",
+      "description": "-android15-8, without -dirty",
+      "run": "./scripts/uname.sh",
+      "when": "UNAME"
+    },
+    {
+      "name": "Build",
+      "description": "Compiles the ROM",
+      "run": "./scripts/rom.sh build",
+      "weight": 60,
+      "progress": "\\[\\s*(\\d+)% "
+    },
+    {
+      "name": "Backup GApps",
+      "description": "The terminal is yours, to save the zip",
+      "cwd": "$FOLDER/$ROM",
+      "control": "RisingOS GApps is ready in out/target/product/garnet. Back it up now, the next build deletes it. Then press Ctrl+T and continue.",
+      "when": "RISING=all"
+    },
+    {
+      "name": "Build Core",
+      "description": "Compiles RisingOS Core",
+      "run": "RISING=Core ./scripts/rom.sh build",
+      "when": "RISING=all",
+      "weight": 60,
+      "progress": "\\[\\s*(\\d+)% "
+    },
+    {
+      "name": "Backup Core",
+      "description": "The terminal is yours, to save the zip",
+      "cwd": "$FOLDER/$ROM",
+      "control": "RisingOS Core is ready in out/target/product/garnet. Back it up now, the next build deletes it. Then press Ctrl+T and continue.",
+      "when": "RISING=all"
+    },
+    {
+      "name": "Build Vanilla",
+      "description": "Compiles RisingOS Vanilla",
+      "run": "RISING=Vanilla ./scripts/rom.sh build",
+      "when": "RISING=all",
+      "weight": 60,
+      "progress": "\\[\\s*(\\d+)% "
+    },
+    {
+      "name": "Backup Vanilla",
+      "description": "The terminal is yours, to save the zip",
+      "cwd": "$FOLDER/$ROM",
+      "control": "RisingOS Vanilla is ready in out/target/product/garnet. Back it up now, the next build deletes it. Then press Ctrl+T and continue.",
+      "when": "RISING=all"
+    },
+    {
+      "name": "Build MicroG",
+      "description": "Compiles RisingOS MicroG",
+      "run": "RISING=MicroG ./scripts/rom.sh build",
+      "when": "RISING=all",
+      "weight": 60,
+      "progress": "\\[\\s*(\\d+)% "
+    },
+    {
+      "name": "Backup MicroG",
+      "description": "The terminal is yours, to save the zip",
+      "cwd": "$FOLDER/$ROM",
+      "control": "RisingOS MicroG is ready in out/target/product/garnet. Back it up. Then press Ctrl+T and continue.",
+      "when": "RISING=all"
+    }
+  ]
+}

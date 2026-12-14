@@ -1,0 +1,2 @@
+WITH_GMS := true
+TARGET_USES_PICO_GAPPS := true

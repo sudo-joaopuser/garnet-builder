@@ -1,0 +1,14 @@
+on property:ro.boot.hardware.sku=garnetp
+    setprop ro.product.marketname "POCO X6 5G"
+    setprop ro.infinity.soc "Snapdragon 7s Gen 2"
+    setprop ro.infinity.camera "64MP + 8MP + 2MP"
+
+on property:ro.boot.hardware.sku=garnet
+    setprop ro.product.marketname "Redmi Note 13 Pro 5G"
+    setprop ro.infinity.soc "Snapdragon 7s Gen 2"
+    setprop ro.infinity.camera "200MP + 8MP + 2MP"
+
+on property:ro.boot.hardware.sku=XIG05
+    setprop ro.product.marketname "Redmi Note 13 Pro 5G"
+    setprop ro.infinity.soc "Snapdragon 7s Gen 2"
+    setprop ro.infinity.camera "200MP + 8MP + 2MP"

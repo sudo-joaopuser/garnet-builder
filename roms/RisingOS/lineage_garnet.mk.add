@@ -1,0 +1,9 @@
+PRODUCT_NO_CAMERA := true
+TARGET_ENABLE_BLUR := true
+
+# Chipset/Maintainer properties
+PRODUCT_BUILD_PROP_OVERRIDES += \
+    RisingChipset="Snapdragon 7s Gen 2" \
+    RisingMaintainer="Jotanh"
+
+RISING_MAINTAINER := Jotanh
