@@ -10,6 +10,10 @@ if [ "$ROM" != RisingOS ] && [ "$RISING" = all ]; then
   fail "\"all\" is only for RisingOS. Choose another version and run the task again."
 fi
 
+if [ "$SUSFS" != No ] && [ "$KSU" != true ]; then
+  fail "SUSFS only works with KernelSU-Next. Turn it on, or choose No in SUSFS."
+fi
+
 missing=()
 for tool in git git-lfs curl patch python3 repo; do
   command -v "$tool" > /dev/null || missing+=("$tool")
@@ -24,7 +28,7 @@ fi
 mkdir -p "$SOURCE"
 echo "ROM:     $ROM"
 echo "Sources: $SOURCE"
-echo "Root:    $ROOT"
+echo "Root:    KernelSU-Next $KSU, SUSFS $SUSFS"
 
 disk=$(df -BG --output=avail "$SOURCE" | tail -n 1 | tr -dc 0-9)
 ram=$(awk '/MemTotal|SwapTotal/ {kb += $2} END {print int(kb / 1048576)}' /proc/meminfo)
@@ -50,8 +54,8 @@ access() {
   fi
   echo "Access to ${1##*/}: ok"
 }
-if [ "$ROOT" = true ] && [ ! -d "$SOURCE/$KERNEL/susfs4ksu" ]; then
-  access "$SUSFS"
+if [ "$SUSFS" = MyFork ] && [ ! -d "$SOURCE/$KERNEL/susfs4ksu" ]; then
+  access "$SUSFS_FORK"
 fi
 if [ "$ROM" = PixelOS-QPR2 ] && [ ! -d "$SOURCE/vendor/xiaomi/garnet" ]; then
   . "$TASK/roms/$ROM/trees.sh"

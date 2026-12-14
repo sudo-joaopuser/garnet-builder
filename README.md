@@ -28,18 +28,19 @@ of memory, and `git`, `git-lfs`, `curl`, `patch`, `python3` and [`repo`](https:/
 | Version | Only for RisingOS. `all` builds the four, and stops after each one for you to save the zip |
 | Sources folder | Where the sources go, for example `/raid0` |
 | Sync sources | Downloads or updates the ROM |
-| Add Root | KernelSU Next with susfs |
+| KernelSU-Next | Adds root to the kernel |
+| SUSFS | `Public` is the one from simonpunk, `MyFork` is private. Needs KernelSU-Next |
 | Clean Kernel Uname | `-android15-8`, without `-dirty` |
 
 After the trees are cloned and patched, the task stops and gives you a terminal to make your changes.
 **Don't forget your sign keys.**
 
-Two repositories are private: `susfs4ksu`, for Add Root, and the vendor tree of PixelOS QPR2. Git asks for a login when it needs
+Two repositories are private: the susfs of `MyFork` and the vendor tree of PixelOS QPR2. Git asks for a login when it needs
 them.
 
 ## Change it
 
 - `roms/<ROM>/` has what is particular to each ROM: `sync.sh`, `patches.sh` and `build.sh`.
-- `scripts/` has what they share: the trees, root and the kernel version.
+- `scripts/` has what they share: the trees, KernelSU-Next, susfs and the kernel version.
 
 A tree that is already there is never touched, so your changes stay. To get it again, delete its folder.

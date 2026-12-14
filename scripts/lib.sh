@@ -1,5 +1,5 @@
 # Shared by the other scripts. The options of the task arrive as variables:
-# ROM, RISING, FOLDER, SYNC, ROOT and UNAME.
+# ROM, RISING, FOLDER, SYNC, KSU, SUSFS and UNAME.
 set -euo pipefail
 
 TASK=${TASKMER_PROJECT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}
@@ -7,7 +7,8 @@ FOLDER=${FOLDER/#\~/$HOME}
 SOURCE=$FOLDER/$ROM            # each ROM has sources of its own
 DEVICE=device/xiaomi/garnet
 KERNEL=kernel/xiaomi/sm7435
-SUSFS=https://github.com/sudo-joaopuser/susfs4ksu.git
+SUSFS_PUBLIC=https://gitlab.com/simonpunk/susfs4ksu
+SUSFS_FORK=https://github.com/sudo-joaopuser/susfs4ksu.git
 
 say()  { printf '\e[1m%s\e[0m\n' "$*"; }
 warn() { printf '\e[33mWARNING: %s\e[0m\n' "$*"; }

@@ -7,7 +7,8 @@
     { "id": "RISING", "label": "Version (RisingOS only)", "type": "select", "options": ["GApps", "Core", "Vanilla", "MicroG", "all"], "default": "GApps" },
     { "id": "FOLDER", "label": "Sources folder", "type": "text", "default": "~/android" },
     { "id": "SYNC", "label": "Sync sources", "type": "toggle", "default": true },
-    { "id": "ROOT", "label": "Add Root", "type": "toggle", "default": false },
+    { "id": "KSU", "label": "KernelSU-Next", "type": "toggle", "default": false },
+    { "id": "SUSFS", "label": "SUSFS", "type": "select", "options": ["No", "Public", "MyFork"], "default": "No" },
     { "id": "UNAME", "label": "Clean Kernel Uname", "type": "toggle", "default": false }
   ],
   "steps": [
@@ -46,10 +47,22 @@
       "when": "ROM=PixelOS-QPR2"
     },
     {
-      "name": "Add Root",
-      "description": "KernelSU Next with susfs",
-      "run": "./scripts/root.sh",
-      "when": "ROOT"
+      "name": "KernelSU-Next",
+      "description": "Root, in the kernel",
+      "run": "./scripts/kernelsu.sh",
+      "when": "KSU"
+    },
+    {
+      "name": "SUSFS Public",
+      "description": "Hides root, in the kernel",
+      "run": "./scripts/susfs.sh",
+      "when": "SUSFS=Public"
+    },
+    {
+      "name": "SUSFS MyFork",
+      "description": "Hides root, in the kernel",
+      "run": "./scripts/susfs.sh",
+      "when": "SUSFS=MyFork"
     },
     {
       "name": "Clean Kernel Uname",
