@@ -28,7 +28,7 @@ of memory, and `git`, `git-lfs`, `curl`, `patch`, `python3` and [`repo`](https:/
 | Version | Only for RisingOS. `all` builds the four, and stops after each one for you to save the zip |
 | Sources folder | Where the sources go, for example `/raid0` |
 | Sync sources | Downloads or updates the ROM |
-| Just fix and build | Clones, syncs and patches nothing. Gives you the terminal, waits, and then builds |
+| Just fix and build | Clones and syncs nothing. Applies the trees patches, gives you the terminal, waits, and then builds |
 | KernelSU-Next | Adds root to the kernel |
 | SUSFS | `Public` is the one from simonpunk, `MyFork` is private. Needs KernelSU-Next |
 | Clean Kernel Uname | `-android15-8`, without `-dirty` |

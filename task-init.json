@@ -37,8 +37,7 @@
       "name": "Applying Trees Patches",
       "description": "Adapts the device tree to the ROM",
       "cwd": "$FOLDER/$ROM",
-      "run": "\"$TASKMER_PROJECT/scripts/rom.sh\" patches",
-      "when": "!FIX"
+      "run": "\"$TASKMER_PROJECT/scripts/rom.sh\" patches"
     },
     {
       "name": "Your changes",
